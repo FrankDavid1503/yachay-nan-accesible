@@ -1,0 +1,15 @@
+{
+  "notice": "Datos ficticios para demostración académica; no representan registros oficiales.",
+  "student": {"id":"DEMO-001", "name":"Estudiante Demo", "program":"Ingeniería de Sistemas", "term":"Periodo de demostración"},
+  "courses": [
+    {"id":"C01","voiceNumber":1,"code":"DEMO-101","name":"Accesibilidad y Discapacidad","credits":4,"day":"Lunes","start":"08:00","end":"11:00"},
+    {"id":"C02","voiceNumber":2,"code":"DEMO-102","name":"Ingeniería de Software II","credits":4,"day":"Martes","start":"10:00","end":"13:00"},
+    {"id":"C03","voiceNumber":3,"code":"DEMO-103","name":"Interacción Humano-Computador","credits":3,"day":"Miércoles","start":"08:00","end":"11:00"},
+    {"id":"C04","voiceNumber":4,"code":"DEMO-104","name":"Gestión de Proyectos TI","credits":3,"day":"Jueves","start":"10:00","end":"13:00"},
+    {"id":"C05","voiceNumber":5,"code":"DEMO-105","name":"Redes y Comunicaciones","credits":3,"day":"Lunes","start":"09:00","end":"12:00"}
+  ],
+  "requestTypes":[{"id":"T01","name":"Constancia de matrícula"},{"id":"T02","name":"Constancia de estudios"},{"id":"T03","name":"Récord académico"}],
+  "rules":{"minCourses":1,"maxCredits":22,"maxReasonLength":300},
+  "preferences":{"primaryMode":"keyboard","scanIntervalMs":1500,"switchKey":"Space","dwellMs":1200,"sensitivity":"medium","gestureType":"mouthOpen","textScale":100,"highContrast":false,"readAloud":false},
+  "enrollment":null,"requests":[]
+}

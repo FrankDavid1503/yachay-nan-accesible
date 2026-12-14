@@ -1,0 +1,38 @@
+# Especificaciones de interacción asistida
+
+## A. Coordinación y seguridad de interacción
+Teclado/dispositivos externos funcionan desde primer render, incluso sin JS de cámara. Mantener una modalidad principal para evitar activaciones simultáneas. Voz puede ser auxiliar optativa; desactivar voz durante síntesis y reanudar solo si el usuario la dejó activa. Cualquier acción intencional produce una sola activación; usar bloqueo por acción en curso y debounce/rearme de sensor. Siempre disponer de Pausar, Cancelar, Ayuda y cambiar modo. Pausar detiene reconocimiento, inferencia, temporizadores y barrido; libera cámara cuando se desactiva o sale. No capturar teclas globales si usuario escribe o interactúa con un control nativo; Escape cancela diálogo o pausa modo sin impedir salida. No forzar modos a usuarios que no los necesitan.
+
+## B. Teclado y tecnologías externas
+Tab/Shift+Tab siguen orden DOM; Enter activa enlaces y botones, Espacio botones/checkboxes, flechas controles nativos. Skip link al contenido principal. Foco visible 3 px con separación 2 px, sin ocultarse por cabeceras. No tabindex positivo. Modales: focus inicial en título o cancelar, diálogo nombrado, Tab dentro del modal solo mientras abierto, Escape cierra, restituir foco al disparador; no trampas fuera del modal. Al navegar enfocar h1 con tabindex=-1 programático. Compatible con pulsadores que emulan teclado, punteros de cabeza externos y sistemas operativos, sin afirmar certificación ni conexión Bluetooth directa. 
+
+## C. Barrido automático y pulsador
+Modo configurable por teclado o pulsador que emula tecla. Valores 750–5000 ms (predeterminado 1500 ms), ajustes mediante botones grandes además de slider. Registro ordenado de controles elegibles, visibles y habilitados de la región activa; incluir navegación, pausa, cancelación, campos y acciones. Al avanzar aplicar foco DOM al control y contorno con texto «Barrido». Pulsar tecla configurada (por defecto Espacio, alternativa Enter) selecciona una vez; ignorar key repeat y eventos en campo de texto. En campos complejos, ofrecer alternativas discretas y pausar temporalmente para edición; evitar conflictos con comportamiento nativo. Permitir barrido manual siguiente/anterior con una segunda tecla opcional. Pausar tras seleccionar y reanudar con acción explícita o política visible; en nueva ruta iniciar en primer objetivo contextual. No escanear fondo de modal. Probar pérdida de foco, cambio de ruta y lista vacía.
+
+## D. Voz y lectura
+Usar SpeechRecognition o webkitSpeechRecognition si disponible, idioma es-PE (configurable es-ES), reconocimiento final únicamente; mostrar estado Inactivo/Escuchando/Procesando/Error/No compatible y última frase. Activar mediante acción explícita; no exigir hablar para activar por primera vez. Permitir detener de forma accesible. Normalizar mayúsculas, tildes, puntuación; diccionario contextual cerrado, coincidencia exacta tras normalización, no interpretar texto arbitrario como orden. Rechazar comando ambiguo con mensaje y lista disponible. No ejecutar matrícula o trámite por una frase genérica fuera de pantalla de confirmación. 
+
+| Contexto | Comandos |
+|---|---|
+| Global | Abrir inicio, abrir matrícula, abrir trámites, abrir solicitudes, abrir horario, abrir ajustes, abrir ayuda, pausar voz |
+| Selección cursos | Seleccionar curso uno/dos/tres/cuatro/cinco; quitar curso uno...; siguiente; volver |
+| Revisión matrícula | Revisar matrícula, volver, abrir confirmación |
+| Diálogo matrícula | Confirmar matrícula, cancelar |
+| Trámites | Elegir constancia de matrícula, elegir constancia de estudios, elegir récord académico, siguiente, volver |
+| Confirmación trámite | Confirmar solicitud, cancelar |
+| Global contextual | Leer pantalla (resumen), detener lectura |
+
+Los números corresponden a IDs estables visibles. No depender de reconocimiento de nombres de cursos largos. Gestionar no-speech, network, not-allowed, audio-capture, onend y navegador sin soporte: mensaje + alternativa; no bucles infinitos de reinicio. Si síntesis habilitada, anunciar cambios importantes mediante SpeechSynthesis y región aria-live; evitar doble anuncio en lectores de pantalla (voz propia desactivada por defecto). Cancelar cola previa y detener lectura en navegación. La confirmación visual nunca depende del audio.
+
+## E. Cabeza y gestos faciales
+Cámara opcional, HTTPS o localhost, solicitud explícita. Usar Face Landmarker de MediaPipe local con landmarks, matriz de transformación facial o estimación de pose y blendshapes cuando existan. No almacenar ni transmitir fotogramas, landmarks, fotos ni grabaciones. Cargar modelo con indicador y timeout; si no hay permiso/modelo/rostro, desactivar puntero y ofrecer barrido/teclado/voz. Vista previa opcional, no ocupa el foco. No inferir emociones, identidad ni discapacidad.
+
+Calibración en tres pasos: 1 centrar postura cómoda 2 registrar neutral durante breve ventana estable y elegir sensibilidad 3 mover dentro de rango cómodo y probar selección en objetivos de ensayo. No exigir amplitud determinada ni movimientos dolorosos; permitir omitir o cancelar. Normalizar desplazamiento relativo al neutral, zona muerta ajustable, suavizado EMA y límites de viewport; valores iniciales orientativos: alpha 0.25, zona muerta 0.03 normalizada, ganancia baja/media/alta. Ajustar y documentar según pruebas reales. Puntero virtual visible, no mover cursor del sistema ni usar eventos sintéticos indiscriminados. Resolver elemento elegible bajo puntero y destacar objetivo; al desplazar pantalla recalcular coordenadas. Incluir controles accesibles de desplazamiento arriba/abajo. Si rostro desaparece, suspender activación inmediatamente, cancelar permanencia y exigir estabilidad antes de reanudar; mostrar estado. Un rostro a la vez; varios rostros suspenden selección.
+
+Gestos: selección mediante gesto voluntario configurable (por ejemplo apertura de boca o sonrisa si el usuario puede y quiere). Usar umbral calibrado sobre línea base y ensayo; evitar parpadeo como predeterminado y no confundir movimientos espontáneos con órdenes. Aplicar histéresis, duración mínima configurable (ejemplo 500 ms), rearme al volver a neutral y cooldown (ejemplo 1000 ms). Los parámetros son valores iniciales a validar, no estándares clínicos. El gesto selecciona solo el objetivo destacado; puede combinarse con barrido si se configura expresamente en vez de pulsador. No confirmar acciones destructivas por un solo gesto fuera del diálogo. Si no hay gesto viable, usar permanencia o alternativa externa.
+
+## F. Permanencia
+Puntero virtual o puntero externo en modo explícito; selección al permanecer sobre objetivo elegible entre 600 y 3000 ms (predeterminado 1200 ms). Mostrar progreso visual con etiqueta, cancelar si cambia objetivo, scroll, pierde rostro, abre diálogo o cambia ruta. Una activación por permanencia hasta salir del objetivo; no activar enlaces de fondo ni controles deshabilitados. Ofrecer pausa y ajuste por botones. Confirmaciones sensibles en un paso separado con nuevo objetivo, para evitar activación accidental. No activar campos de texto por permanencia si no son adecuados; proporcionar controles alternativos.
+
+## G. Privacidad y estados
+Cámara y micrófono apagados inicialmente; pedir permisos solo al activar. Si se deniegan, indicar cómo cambiar permisos del navegador sin exigirlo. Detener tracks, reconocimiento, síntesis y bucles en cierre de sesión, desactivación y desmontaje; al ocultar pestaña pausar y requerir reanudación intencional. No incluir acceso remoto ni grabación. La voz del navegador puede procesarse fuera del dispositivo; informarlo previamente. Los sensores no sustituyen las alternativas nativas ni se anuncian como tecnología clínica validada.
